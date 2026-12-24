@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ESPACE CLIENT - BNP PARIBAS</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background-color: #f4f6f8;
+      color: #222222;
+    }
+
+    .topbar {
+      background-color: #006847;
+      color: #ffffff;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      font-weight: bold;
+      font-size: 18px;
+      letter-spacing: 0.5px;
+    }
+
+    .brand-badge {
+      background-color: #ffffff;
+      color: #006847;
+      padding: 6px 12px;
+      border-radius: 4px;
+      font-size: 14px;
+      letter-spacing: 0.5px;
+    }
+
+    .nav-menu {
+      display: none;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .nav-menu.visible {
+      display: flex;
+    }
+
+    .nav-btn {
+      color: #ffffff;
+      background-color: rgba(255, 255, 255, 0.14);
+      border: none;
+      padding: 8px 12px;
+      border-radius: 5px;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .nav-btn:hover,
+    .nav-btn.active {
+      background-color: #ffffff;
+      color: #006847;
+    }
+
+    .nav-btn.logout {
+      background-color: #991b1b;
+      color: #ffffff;
+    }
+
+    .slog {
+      max-width: 440px;
+      margin: 28px auto;
+      background-color: #ffffff;
+      padding: 24px;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 24px auto;
+      padding: 0 16px;
+      display: none;
+    }
+
+    .container.visible {
+      display: block;
+    }
+
+    .card {
+      background-color: #ffffff;
+      border-radius: 8px;
+      padding: 22px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.07);
+      margin-bottom: 18px;
+    }
+
+    .account-header-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .datetime-badge {
+      background-color: #eef7f3;
+      color: #006847;
+      border: 1px solid #b7dfd0;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 24px;
+      line-height: 1.25;
+      color: #006847;
+    }
+
+    #text {
+      color: #e60d0d;
+      padding: 8px 0;
+      width: 100%;
+      margin: 0 0 10px 0;
+      font-size: 15px;
+      font-weight: bold;
+      min-height: 24px;
+    }
+
+    .log label {
+      display: block;
+      margin-bottom: 14px;
+      font-size: 14px;
+    }
+
+    .log input,
+    .form-input {
+      width: 100%;
+      padding: 10px 12px;
+      margin-top: 6px;
+      font-size: 16px;
+      border: 1px solid #b8c2cc;
+      border-radius: 5px;
+      background-color: #ffffff;
+    }
+
+    .log input.pass {
+      background-color: #f9fafb;
+      cursor: pointer;
+    }
+
+    .hint {
+      display: block;
+      margin-top: 4px;
+      font-size: 12px;
+      color: #666666;
+    }
+
+    .tab {
+      margin: 14px 0 18px 0;
+    }
+
+    .car {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 6px;
+    }
+
+    .y {
+      width: 100%;
+      padding: 12px 0;
+      font-size: 16px;
+      font-weight: bold;
+      background-color: #eef2f5;
+      color: #111111;
+      border: 1px solid #cbd5e1;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .y:hover {
+      background-color: #dce4ec;
+    }
+
+    .b,
+    .btn-primary {
+      width: 100%;
+      padding: 13px 16px;
+      font-size: 16px;
+      background-color: #006847;
+      color: #ffffff;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .b:hover,
+    .btn-primary:hover {
+      background-color: #005238;
+    }
+
+    .solde-box {
+      background-color: #eef7f3;
+      border-left: 5px solid #006847;
+      padding: 16px;
+      border-radius: 6px;
+      margin: 14px 0;
+    }
+
+    .solde-montant {
+      font-size: 28px;
+      font-weight: bold;
+      color: #006847;
+      margin-top: 6px;
+    }
+
+    .frais-deblocage {
+      margin-top: 10px;
+      font-size: 15px;
+      font-weight: bold;
+      color: #222222;
+    }
+
+    .titulaire-sous-solde {
+      margin-top: 10px;
+      font-size: 15px;
+      font-weight: bold;
+      color: #222222;
+    }
+
+    .clignote-rouge {
+      color: #dc2626;
+      font-weight: bold;
+      animation: clignoterRouge 1s infinite;
+    }
+
+    @keyframes clignoterRouge {
+      0%, 100% {
+        opacity: 1;
+        color: #dc2626;
+      }
+      50% {
+        opacity: 0.15;
+        color: #ff0000;
+      }
+    }
+
+    .actions-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .btn-action {
+      padding: 12px;
+      background-color: #006847;
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      font-weight: bold;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .btn-action:hover {
+      background-color: #004f36;
+    }
+
+    .virtual-card {
+      max-width: 400px;
+      margin: 18px 0;
+      padding: 20px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #006847 0%, #00422d 65%, #0c2c21 100%);
+      color: #ffffff;
+      box-shadow: 0 10px 22px rgba(0, 66, 45, 0.25);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 215px;
+    }
+
+    .vcard-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: bold;
+      letter-spacing: 0.6px;
+    }
+
+    .vcard-chip {
+      width: 42px;
+      height: 30px;
+      border-radius: 6px;
+      background: linear-gradient(135deg, #f3d27a 0%, #c89d3c 100%);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .vcard-number {
+      margin: 18px 0 14px 0;
+      font-size: 20px;
+      font-weight: bold;
+      letter-spacing: 2px;
+      word-spacing: 4px;
+    }
+
+    .vcard-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      font-size: 12px;
+    }
+
+    .vcard-label {
+      font-size: 10px;
+      text-transform: uppercase;
+      opacity: 0.8;
+      margin-bottom: 2px;
+    }
+
+    .vcard-val {
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    .section-view {
+      display: none;
+    }
+
+    .section-view.active {
+      display: block;
+    }
+
+    .info-line {
+      margin: 8px 0;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 14px;
+    }
+
+    .data-table th,
+    .data-table td {
+      padding: 10px;
+      border-bottom: 1px solid #e2e8f0;
+      text-align: left;
+    }
+
+    .data-table th {
+      background-color: #f8fafc;
+    }
+
+    .status-msg {
+      margin-top: 10px;
+      font-weight: bold;
+      color: #006847;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">ESPACE CLIENT <span class="brand-badge">BNP PARIBAS</span></div>
+    <nav class="nav-menu" id="main-nav" aria-label="Menu principal">
+      <button type="button" class="nav-btn active" data-view="view-solde" onclick="ouvrirVue('view-solde', this)">Solde</button>
+      <button type="button" class="nav-btn" data-view="view-rib" onclick="ouvrirVue('view-rib', this)">RIB</button>
+      <button type="button" class="nav-btn" data-view="view-cartes" onclick="ouvrirVue('view-cartes', this)">Cartes</button>
+      <button type="button" class="nav-btn" data-view="view-historique" onclick="ouvrirVue('view-historique', this)">Historique</button>
+      <button type="button" class="nav-btn" data-view="view-virement" onclick="ouvrirVue('view-virement', this)">Virement</button>
+      <button type="button" class="nav-btn logout" onclick="deconnexion()">Déconnexion</button>
+    </nav>
+  </header>
+
+  <section id="login-screen" class="slog">
+    <form onsubmit="event.preventDefault(); valid();">
+      <h1>ACCEDER À MON<br>COMPTE</h1>
+      <div id="text"></div>
+
+      <div class="log">
+        <label>
+          <strong>1. Mon numero client</strong>
+          <input type="tel" class="number" id="i" maxlength="10" value="756856653" placeholder="Numéro client">
+        </label>
+
+        <label>
+          <strong>2. Mon code secret (6 chiffres)</strong>
+          <input type="password" readonly="true" pattern="[0-9]*" inputmode="numeric" maxlength="6" class="pass" id="o" onclick="dlt()" placeholder="Cliquez sur les chiffres (clic ici pour effacer)">
+          <span class="hint">Cliquez sur le champ du code secret pour l'effacer.</span>
+        </label>
+
+        <div class="tab">
+          <table class="car">
+            <tbody>
+              <tr>
+                <td><button type="button" class="y" onclick="a()">0</button></td>
+                <td><button type="button" class="y" onclick="b()">1</button></td>
+                <td><button type="button" class="y" onclick="c()">2</button></td>
+                <td><button type="button" class="y" onclick="d()">3</button></td>
+                <td><button type="button" class="y" onclick="e()">4</button></td>
+              </tr>
+              <tr>
+                <td><button type="button" class="y" onclick="f()">5</button></td>
+                <td><button type="button" class="y" onclick="g()">6</button></td>
+                <td><button type="button" class="y" onclick="h()">7</button></td>
+                <td><button type="button" class="y" onclick="z()">8</button></td>
+                <td><button type="button" class="y" onclick="j()">9</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <button type="button" onclick="valid()" class="b"><strong>Acceder a mes Comptes</strong></button>
+      </div>
+    </form>
+  </section>
+
+  <main id="account-screen" class="container">
+    <div class="card">
+      <div class="account-header-bar">
+        <strong>Banque : BNP Paribas — Titulaire : Lady White</strong>
+        <span class="datetime-badge" id="date-heure-compte">Chargement de la date et l'heure...</span>
+      </div>
+      <p class="info-line"><strong>Numéro client :</strong> <span id="client-display">756856653</span></p>
+    </div>
+
+    <div id="view-solde" class="section-view active card">
+      <h1>Solde du compte</h1>
+      <div class="solde-box">
+        <div>Solde disponible</div>
+        <div class="solde-montant" id="solde-montant">1.567.872 €</div>
+        <div class="frais-deblocage">frais de déblocage du compte : <span class="clignote-rouge">30.000 euros</span></div>
+        <div class="titulaire-sous-solde">Titulaire : Lady White</div>
+      </div>
+      <div class="actions-grid">
+        <button type="button" class="btn-action" onclick="ouvrirVue('view-solde')">Solde</button>
+        <button type="button" class="btn-action" onclick="ouvrirVue('view-rib')">RIB</button>
+        <button type="button" class="btn-action" onclick="ouvrirVue('view-cartes')">Cartes</button>
+        <button type="button" class="btn-action" onclick="ouvrirVue('view-historique')">Historique</button>
+        <button type="button" class="btn-action" onclick="ouvrirVue('view-virement')">Virement</button>
+      </div>
+    </div>
+
+    <div id="view-rib" class="section-view card">
+      <h1>Relevé d'Identité Bancaire (RIB)</h1>
+      <p class="info-line"><strong>Titulaire :</strong> Lady White</p>
+      <p class="info-line"><strong>Banque :</strong> BNP Paribas</p>
+      <p class="info-line"><strong>Pays du compte :</strong> France</p>
+      <p class="info-line"><strong>IBAN :</strong> FR76 3000 4008 9000 0123 4567 889</p>
+      <p class="info-line"><strong>BIC / SWIFT :</strong> BNPAFRPP</p>
+    </div>
+
+    <div id="view-cartes" class="section-view card">
+      <h1>Mes Cartes bancaires</h1>
+
+      <div class="virtual-card" aria-label="Carte virtuelle BNP Paribas">
+        <div class="vcard-top">
+          <span>BNP PARIBAS • CARTE VIRTUELLE</span>
+          <span>VISA INFINITE</span>
+        </div>
+        <div class="vcard-chip"></div>
+        <div class="vcard-number">4970 •••• •••• 8429</div>
+        <div class="vcard-bottom">
+          <div>
+            <div class="vcard-label">Titulaire</div>
+            <div class="vcard-val">LADY WHITE</div>
+          </div>
+          <div>
+            <div class="vcard-label">Expire fin</div>
+            <div class="vcard-val">09/28</div>
+          </div>
+          <div>
+            <div class="vcard-label">CVV</div>
+            <div class="vcard-val">742</div>
+          </div>
+        </div>
+      </div>
+
+      <p class="info-line"><strong>Statut de la carte virtuelle :</strong> Active (paiements en ligne et France/EUR)</p>
+      <p class="info-line"><strong>Plafond mensuel :</strong> 25.000 €</p>
+      <p class="info-line"><strong>Devise :</strong> EUR (€) — France</p>
+    </div>
+
+    <div id="view-historique" class="section-view card">
+      <h1>Historique des opérations</h1>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Libellé</th>
+            <th>Montant</th>
+          </tr>
+        </thead>
+        <tbody id="historique-body"></tbody>
+      </table>
+    </div>
+
+    <div id="view-virement" class="section-view card">
+      <h1>Effectuer un virement</h1>
+      <p class="info-line"><strong>Titulaire :</strong> Lady White</p>
+      <label class="info-line">
+        <strong>Bénéficiaire</strong>
+        <input type="text" id="virement-benef" class="form-input" placeholder="Nom du bénéficiaire">
+      </label>
+      <label class="info-line">
+        <strong>Montant (€)</strong>
+        <input type="number" id="virement-montant" class="form-input" placeholder="Ex : 1500">
+      </label>
+      <button type="button" class="btn-primary" onclick="simulerVirement()">Valider le virement</button>
+      <div id="virement-status" class="status-msg"></div>
+    </div>
+  </main>
+
+  <script>
+    var soldeCourant = 1567872;
+    var anneePassee = new Date().getFullYear() - 1;
+    var horlogeInterval = null;
+
+    function formaterEuros(montant) {
+      var arrondi = Math.round(montant);
+      return arrondi.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".") + " €";
+    }
+
+    function mettreAJourAffichageSolde() {
+      var elMontant = document.getElementById("solde-montant");
+      if (elMontant) {
+        elMontant.textContent = formaterEuros(soldeCourant);
+      }
+    }
+
+    function mettreAJourDateHeure() {
+      var el = document.getElementById("date-heure-compte");
+      if (!el) return;
+      var maintenant = new Date();
+      var dateStr = maintenant.toLocaleDateString("fr-FR", {
+        weekday: "long",
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric"
+      });
+      var heureStr = maintenant.toLocaleTimeString("fr-FR", {
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit"
+      });
+      el.textContent = dateStr + " — " + heureStr;
+    }
+
+    function demarrerHorlogeCompte() {
+      mettreAJourDateHeure();
+      if (horlogeInterval) {
+        clearInterval(horlogeInterval);
+      }
+      horlogeInterval = setInterval(mettreAJourDateHeure, 1000);
+    }
+
+    function genererHistoriqueAnneePassee() {
+      var libelles = [
+        { texte: "Virement SEPA reçu", signe: "+" },
+        { texte: "Paiement boutique Paris", signe: "-" },
+        { texte: "Prélèvement assurance habitation", signe: "-" },
+        { texte: "Virement reçu société partenaire", signe: "+" },
+        { texte: "Règlement hôtel & voyage", signe: "-" },
+        { texte: "Remboursement frais bancaires", signe: "+" }
+      ];
+
+      var operations = [];
+      var moisActuel = 12;
+
+      for (var i = 0; i < libelles.length; i++) {
+        if (i === 0) {
+          moisActuel = Math.floor(Math.random() * 4) + 9;
+        } else {
+          var ecartMois = Math.floor(Math.random() * 2) + 1;
+          moisActuel = Math.max(1, moisActuel - ecartMois);
+        }
+
+        var maxJour = new Date(anneePassee, moisActuel, 0).getDate();
+        var jour = Math.floor(Math.random() * maxJour) + 1;
+        var jourStr = jour < 10 ? "0" + jour : "" + jour;
+        var moisStr = moisActuel < 10 ? "0" + moisActuel : "" + moisActuel;
+        var dateTri = anneePassee + "-" + moisStr + "-" + jourStr;
+        var dateAffichage = jourStr + "/" + moisStr + "/" + anneePassee;
+
+        var montant = Math.floor(Math.random() * 42000) + 450;
+        var item = libelles[i];
+
+        operations.push({
+          dateTri: dateTri,
+          dateAffichage: dateAffichage,
+          libelle: item.texte,
+          montantStr: item.signe + " " + formaterEuros(montant)
+        });
+      }
+
+      operations.sort(function(a, b) {
+        return b.dateTri.localeCompare(a.dateTri);
+      });
+
+      var tbody = document.getElementById("historique-body");
+      if (!tbody) return;
+      tbody.innerHTML = "";
+
+      for (var k = 0; k < operations.length; k++) {
+        var tr = document.createElement("tr");
+        tr.innerHTML =
+          "<td>" + operations[k].dateAffichage + "</td>" +
+          "<td>" + operations[k].libelle + "</td>" +
+          "<td>" + operations[k].montantStr + "</td>";
+        tbody.appendChild(tr);
+      }
+    }
+
+    function ajouterChiffre(chiffre) {
+      var champCode = document.getElementById("o");
+      var msg = document.getElementById("text");
+      if (msg) {
+        msg.innerHTML = "";
+      }
+      if (champCode && champCode.value.length < 6) {
+        champCode.value += chiffre;
+      }
+    }
+
+    function dlt() {
+      var champCode = document.getElementById("o");
+      if (champCode) {
+        champCode.value = "";
+      }
+    }
+
+    function a() { ajouterChiffre("0"); }
+    function b() { ajouterChiffre("1"); }
+    function c() { ajouterChiffre("2"); }
+    function d() { ajouterChiffre("3"); }
+    function e() { ajouterChiffre("4"); }
+    function f() { ajouterChiffre("5"); }
+    function g() { ajouterChiffre("6"); }
+    function h() { ajouterChiffre("7"); }
+    function z() { ajouterChiffre("8"); }
+    function j() { ajouterChiffre("9"); }
+
+    function afficherEspaceClient(numClient) {
+      document.getElementById("login-screen").style.display = "none";
+      document.getElementById("account-screen").classList.add("visible");
+      document.getElementById("main-nav").classList.add("visible");
+      if (numClient) {
+        document.getElementById("client-display").textContent = numClient;
+      }
+      mettreAJourAffichageSolde();
+      demarrerHorlogeCompte();
+      ouvrirVue("view-solde");
+    }
+
+    function valid() {
+      var x = document.querySelector(".number");
+      var y = document.querySelector(".pass");
+      var msg = document.getElementById("text");
+
+      if (!x || !y) return;
+
+      var numClient = x.value.trim();
+      var codeSecret = y.value.trim();
+
+      if (numClient !== "" && codeSecret !== "") {
+        if (numClient === "756856653" && codeSecret === "065685") {
+          afficherEspaceClient(numClient);
+        } else if (msg) {
+          msg.style.color = "#e60d0d";
+          msg.innerHTML = "Accès incorrect, vérifiez vos accès et réessayez.";
+        }
+      } else if (msg) {
+        msg.style.color = "#e60d0d";
+        msg.innerHTML = "Veuillez saisir votre numéro client et votre code secret.";
+      }
+    }
+
+    function ouvrirVue(viewId, boutonClique) {
+      var vues = document.querySelectorAll(".section-view");
+      for (var k = 0; k < vues.length; k++) {
+        vues[k].classList.remove("active");
+      }
+      var cible = document.getElementById(viewId);
+      if (cible) {
+        cible.classList.add("active");
+      }
+
+      var boutons = document.querySelectorAll(".nav-btn");
+      for (var m = 0; m < boutons.length; m++) {
+        boutons[m].classList.remove("active");
+        if (boutons[m].getAttribute("data-view") === viewId) {
+          boutons[m].classList.add("active");
+        }
+      }
+      if (boutonClique && boutonClique.classList) {
+        boutonClique.classList.add("active");
+      }
+    }
+
+    function simulerVirement() {
+      var benef = document.getElementById("virement-benef").value.trim();
+      var montant = parseInt(document.getElementById("virement-montant").value, 10);
+      var statusEl = document.getElementById("virement-status");
+
+      if (!benef || isNaN(montant) || montant <= 0) {
+        statusEl.style.color = "#e60d0d";
+        statusEl.textContent = "Indiquez un bénéficiaire et un montant valide.";
+        return;
+      }
+      if (montant > soldeCourant) {
+        statusEl.style.color = "#e60d0d";
+        statusEl.textContent = "Solde insuffisant.";
+        return;
+      }
+
+      soldeCourant -= montant;
+      mettreAJourAffichageSolde();
+
+      var tbody = document.getElementById("historique-body");
+      var ligne = document.createElement("tr");
+      ligne.innerHTML = "<td>Aujourd'hui</td><td>Virement vers " + benef + "</td><td>- " + formaterEuros(montant) + "</td>";
+      tbody.insertBefore(ligne, tbody.firstChild);
+
+      statusEl.style.color = "#006847";
+      statusEl.textContent = "Virement de " + formaterEuros(montant) + " effectué vers " + benef + ".";
+      document.getElementById("virement-benef").value = "";
+      document.getElementById("virement-montant").value = "";
+    }
+
+    function deconnexion() {
+      if (horlogeInterval) {
+        clearInterval(horlogeInterval);
+        horlogeInterval = null;
+      }
+      dlt();
+      document.getElementById("account-screen").classList.remove("visible");
+      document.getElementById("main-nav").classList.remove("visible");
+      document.getElementById("login-screen").style.display = "block";
+    }
+
+    genererHistoriqueAnneePassee();
+  </script>
+</body>
+</html>
